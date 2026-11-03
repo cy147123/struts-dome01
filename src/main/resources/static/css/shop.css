@@ -1,0 +1,125 @@
+/* =========================================================
+   拾遗 SHIYI · 商城前台增补
+   仅补充 shiyi.css 未覆盖的少量组件，其余全部复用
+   ========================================================= */
+
+/* 本机字体优先 */
+:root {
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --num: "Cormorant Garamond", Georgia, "Times New Roman", var(--serif);
+}
+
+/* 兼容旧内核：标题强调色底纹不使用 color-mix */
+.hero-title em {
+  background: linear-gradient(transparent 66%, rgba(31, 74, 107, .14) 66%);
+}
+
+/* 顶部账号菜单 */
+.account-menu {
+  position: absolute;
+  top: 62px;
+  right: var(--gutter);
+  z-index: 60;
+  width: 186px;
+  padding: 14px;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 34px rgba(28, 27, 23, .14);
+}
+.account-menu[hidden] { display: none; }
+.account-menu .am-name {
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+.account-menu a, .account-menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--ink-soft);
+  transition: color .25s, padding-left .25s var(--ease);
+}
+.account-menu a:hover, .account-menu button:hover { color: var(--cinnabar); padding-left: 4px; }
+.account-menu a[hidden], .account-menu button[hidden] { display: none; }
+
+/* 图片未就绪时的纸面底 */
+.pcard-media, .gallery-main, .cart-item-media, .artisan-media,
+.story-media, .cult-cover, .feature-person .fp-media { background: var(--paper-2); }
+
+/* 商品卡图片改用 CSS 生成的织物纹样时，保留同样的裁切与动效 */
+.pcard-media img, .gallery-main img, .thumbs img, .cart-item-media img,
+.artisan-media img, .story-media img, .hero-frame img, .cult-cover img,
+.feature-person .fp-media img, .article-card-media img, .mini-item img {
+  object-fit: cover;
+}
+
+/* 首屏骨架：避免图片生成前的跳动 */
+.img-skeleton {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(100deg, var(--paper-2) 30%, var(--paper-3) 50%, var(--paper-2) 70%);
+  background-size: 220% 100%;
+  animation: sk 1.4s ease infinite;
+}
+@keyframes sk { 0% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+
+/* 状态与空态 */
+.page-wrap { min-height: 46vh; }
+.notice-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  color: var(--muted);
+  border-top: 1px solid var(--line-soft);
+}
+.notice-line svg { color: var(--accent); flex-shrink: 0; }
+
+/* 结算表单的错误提示 */
+.field .err { font-size: 10.5px; color: var(--cinnabar); letter-spacing: .04em; }
+.field input.invalid, .field textarea.invalid { border-color: var(--cinnabar); }
+
+/* 购物袋数量控件与摘要里的数字字体 */
+.summary-total b { font-family: var(--num); }
+
+/* 移动端抽屉里的搜索框与账号 */
+.drawer .drawer-sep {
+  height: 1px;
+  background: var(--line);
+  margin: 12px 0;
+}
+.drawer .drawer-account {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.drawer .drawer-account a { font-family: var(--sans); font-size: 13px; padding: 8px 0; border: 0; color: var(--ink-soft); }
+
+/* 分类条在 6 个门类时的列数（设计稿为 5 列） */
+.screen-panels.six { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 1080px) {
+  .screen-panels.six { grid-template-columns: repeat(3, 1fr); }
+  .screen-panels.six > *:nth-child(4) { border-left: 0; }
+}
+@media (max-width: 860px) {
+  .screen-panels.six { grid-template-columns: repeat(2, 1fr); }
+  .screen-panels.six > * { border-left: 0; }
+  .screen-panels.six > *:nth-child(odd) { border-right: 1px solid rgba(124, 82, 51, .18); }
+}
+@media (max-width: 640px) {
+  .screen-panels.six { grid-template-columns: repeat(2, 1fr); }
+  .account-menu { right: 12px; top: 58px; }
+}

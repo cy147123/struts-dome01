@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nfmall.mapper.OrderMapper">
+
+    <!-- 订单分页查询：支持按用户、状态筛选 -->
+    <select id="selectPageByQuery" resultType="com.nfmall.entity.NfOrder">
+        SELECT *
+        FROM nf_order
+        <where>
+            <if test="q.userId != null">
+                AND user_id = #{q.userId}
+            </if>
+            <if test="q.status != null">
+                AND status = #{q.status}
+            </if>
+            <if test="q.orderNo != null and q.orderNo != ''">
+                AND order_no LIKE CONCAT('%', #{q.orderNo}, '%')
+            </if>
+        </where>
+        ORDER BY create_time DESC, id DESC
+    </select>
+
+    <!-- 查询创建超过 minutes 分钟仍未支付的订单（自动关单兜底） -->
+    <select id="selectTimeoutUnpaid" resultType="com.nfmall.entity.NfOrder">
+        SELECT *
+        FROM nf_order
+        WHERE status = 0
+          AND create_time &lt;= DATE_SUB(NOW(), INTERVAL #{minutes} MINUTE)
+        LIMIT 100
+    </select>
+
+</mapper>

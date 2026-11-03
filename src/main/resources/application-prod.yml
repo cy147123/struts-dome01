@@ -1,0 +1,40 @@
+# 生产配置（虚拟机 Ubuntu-Server 4GB 内存 / 2 核，Tomcat 8 + JDK 8）
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # MySQL 与 Redis 均部署在同一台虚拟机中
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/nf_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:nfmall}
+    password: ${DB_PASSWORD:nfmall123}
+    hikari:
+      # 4GB 小内存虚拟机：控制连接池规模
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: 0
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 4
+        min-idle: 1
+
+mybatis-plus:
+  configuration:
+    # 生产环境关闭 SQL 日志输出，减少 IO
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+
+logging:
+  level:
+    com.nfmall: info
+  file:
+    # 相对路径 = Tomcat 的 CATALINA_BASE/logs/，避免因 /var/log 无写权限导致启动失败
+    name: ${LOG_DIR:logs}/nfmall.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{40} - %msg%n"

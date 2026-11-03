@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nfmall.mapper.ItemMapper">
+
+    <!-- 分页 + 分类 + 关键词 复杂查询 -->
+    <select id="selectPageByQuery" resultType="com.nfmall.entity.Item">
+        SELECT *
+        FROM item
+        <where>
+            <if test="q.categoryId != null">
+                AND category_id = #{q.categoryId}
+            </if>
+            <if test="q.keyword != null and q.keyword != ''">
+                AND (name LIKE CONCAT('%', #{q.keyword}, '%')
+                     OR description LIKE CONCAT('%', #{q.keyword}, '%'))
+            </if>
+            <if test="q.status != null">
+                AND status = #{q.status}
+            </if>
+        </where>
+        ORDER BY sales DESC, id DESC
+    </select>
+
+    <!-- 条件扣减库存，防止超卖：stock >= quantity 才更新 -->
+    <update id="deductStock">
+        UPDATE item
+        SET stock = stock - #{quantity}
+        WHERE id = #{itemId}
+          AND stock &gt;= #{quantity}
+          AND status = 1
+    </update>
+
+    <!-- 回补库存 -->
+    <update id="restoreStock">
+        UPDATE item
+        SET stock = stock + #{quantity}
+        WHERE id = #{itemId}
+    </update>
+
+    <!-- 增加销量 -->
+    <update id="increaseSales">
+        UPDATE item
+        SET sales = sales + #{quantity}
+        WHERE id = #{itemId}
+    </update>
+
+</mapper>

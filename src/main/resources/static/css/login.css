@@ -1,0 +1,197 @@
+/* =========================================================
+   拾遗 SHIYI · 登录 / 注册
+   纸感双栏：墨色品牌区（朱砂印章 + 竖排题签）+ 纸白表单区
+   ========================================================= */
+
+.login-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  background:
+    radial-gradient(circle at 10% 16%, rgba(172, 58, 42, .05), transparent 40%),
+    radial-gradient(circle at 90% 84%, rgba(31, 74, 107, .07), transparent 44%),
+    var(--paper);
+}
+
+.login-shell {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 74px rgba(28, 27, 23, .14);
+}
+
+/* ---------- 左侧品牌 ---------- */
+.login-brand {
+  position: relative;
+  flex: 0 0 42%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4vw, 48px);
+  background: linear-gradient(165deg, #2b3236 0%, #20262a 100%);
+  color: rgba(243, 238, 227, .9);
+  overflow: hidden;
+}
+.login-brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .06;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(243, 238, 227, .6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 238, 227, .6) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.login-brand .brand-top { position: relative; z-index: 1; }
+
+.login-brand .logo-seal {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 22px;
+  font-size: 24px;
+}
+.login-brand h1 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  color: #f6f1e5;
+}
+.login-brand .sub {
+  margin-top: 10px;
+  font-size: 9px;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 227, .45);
+}
+.login-brand .poem {
+  margin-top: clamp(28px, 5vw, 56px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line-light);
+  font-family: var(--serif);
+  font-size: 13.5px;
+  line-height: 2.15;
+  letter-spacing: .04em;
+  color: rgba(243, 238, 227, .7);
+}
+.login-brand .poem em {
+  display: block;
+  margin-top: 16px;
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: .22em;
+  color: rgba(243, 238, 227, .4);
+}
+.login-brand .vert-slip {
+  position: absolute;
+  right: 22px;
+  top: 34px;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  padding: 14px 7px;
+  background: var(--paper-3);
+  border: 1px solid rgba(28, 27, 23, .3);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .2);
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: .3em;
+  color: var(--ink-soft);
+}
+
+/* ---------- 右侧表单 ---------- */
+.login-form-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 52px);
+}
+.login-form-panel .panel-title {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.login-form-panel .panel-desc {
+  margin: 8px 0 26px;
+  font-size: 12px;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  position: relative;
+  padding: 0 0 12px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  letter-spacing: .14em;
+  color: var(--muted);
+  transition: color .3s var(--ease);
+}
+.tab:hover { color: var(--ink-soft); }
+.tab.active { color: var(--ink); }
+.tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--cinnabar);
+}
+
+.login-form-panel .field { margin-bottom: 16px; }
+.login-form-panel .field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  color: var(--muted);
+}
+.login-form-panel .field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper-3);
+  font-size: 13px;
+  outline: none;
+  transition: border-color .28s;
+}
+.login-form-panel .field input:focus { border-color: var(--ink); background: #fffdf6; }
+
+.msg { min-height: 18px; margin: 4px 0 12px; font-size: 11.5px; letter-spacing: .04em; }
+.msg-ok { color: #3f6b4a; }
+.msg-err { color: var(--cinnabar); }
+
+.login-form-panel .tip {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: .05em;
+  line-height: 2;
+  color: var(--muted);
+}
+.login-form-panel .tip b { font-weight: 500; color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .login-shell { flex-direction: column; max-width: 440px; }
+  .login-brand { flex: none; padding: 26px 24px; }
+  .login-brand .poem { display: none; }
+  .login-brand h1 { font-size: 22px; }
+  .login-brand .logo-seal { width: 38px; height: 38px; font-size: 20px; margin-bottom: 14px; }
+  .login-brand .vert-slip { display: none; }
+  .login-form-panel { padding: 26px 24px 30px; }
+  .login-form-panel .panel-title { font-size: 22px; }
+}

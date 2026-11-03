@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾遗 SHIYI · 非遗文创商城</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ac3a2a'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23fbf3e2' font-family='serif'%3E遗%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/shiyi.css?v=20261103">
+<link rel="stylesheet" href="css/patterns.css?v=20261103">
+<link rel="stylesheet" href="css/login.css?v=20261103">
+</head>
+<body class="login-body">
+
+<div class="login-shell">
+  <!-- 左侧品牌区 -->
+  <aside class="login-brand">
+    <div class="vert-slip">拾遗 · 非遗文创</div>
+    <div class="brand-top">
+      <div class="logo-seal seal filled" style="display:grid;place-items:center;font-family:var(--serif);font-weight:600">遗</div>
+      <h1>拾遗</h1>
+      <p class="sub">SHIYI · Intangible Cultural Heritage</p>
+      <div class="poem">
+        拾起遗落的手艺，交给今天的生活。<br>
+        剪纸 · 苏绣 · 紫砂 · 皮影 · 年画 · 竹编
+        <em>见物 · 见人 · 见生活</em>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右侧表单区 -->
+  <section class="login-form-panel">
+    <span class="eyebrow">Account / 账号</span>
+    <p class="panel-title" id="panelTitle">欢迎回来</p>
+    <p class="panel-desc" id="panelDesc">登录后即可挑选器物、加入购物袋并查看你的订单与技艺档案。</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="login" onclick="switchTab('login')">登录</button>
+      <button class="tab" data-tab="register" onclick="switchTab('register')">注册</button>
+    </div>
+
+    <!-- 登录表单 -->
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="field">
+        <label>用户名</label>
+        <input id="loginUsername" placeholder="请输入用户名" value="admin" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input id="loginPassword" type="password" placeholder="请输入密码" value="123456">
+      </div>
+      <div class="msg" id="loginMsg"></div>
+      <button class="btn btn-primary btn-block" type="submit">登 录</button>
+      <p class="tip">管理员 <b>admin / 123456</b>　普通用户 <b>zhangsan / 123456</b></p>
+    </form>
+
+    <!-- 注册表单 -->
+    <form id="registerForm" style="display:none" onsubmit="doRegister(event)">
+      <div class="field">
+        <label>用户名</label>
+        <input id="regUsername" placeholder="3~32 位字母或数字">
+      </div>
+      <div class="field">
+        <label>昵称</label>
+        <input id="regNickname" placeholder="展示用昵称，可留空">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input id="regPassword" type="password" placeholder="6~32 位密码">
+      </div>
+      <div class="msg" id="regMsg"></div>
+      <button class="btn btn-primary btn-block" type="submit">注 册 并 登 录</button>
+      <p class="tip">注册即视为同意《拾遗购买与定制条款》</p>
+    </form>
+  </section>
+</div>
+
+<script src="js/api.js?v=20261103"></script>
+<script>
+  if (localStorage.getItem('nf_token')) {
+    location.href = isAdmin() ? 'app.html' : 'shop.html';
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.classList.toggle('active', t.dataset.tab === tab);
+    });
+    var isLogin = tab === 'login';
+    document.getElementById('loginForm').style.display = isLogin ? '' : 'none';
+    document.getElementById('registerForm').style.display = isLogin ? 'none' : '';
+    document.getElementById('panelTitle').textContent = isLogin ? '欢迎回来' : '创建账号';
+    document.getElementById('panelDesc').textContent = isLogin
+      ? '登录后即可挑选器物、加入购物袋并查看你的订单与技艺档案。'
+      : '注册后即可加入购物袋、下单，并为你保存一份专属技艺档案。';
+    document.getElementById('loginMsg').textContent = '';
+    document.getElementById('regMsg').textContent = '';
+  }
+
+  function showMsg(id, text, ok) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg ' + (ok ? 'msg-ok' : 'msg-err');
+  }
+
+  function saveLogin(vo) {
+    // request() 已拆包，vo 即 LoginVO：{userId, username, nickname, role, token}
+    localStorage.setItem('nf_token', vo.token);
+    localStorage.setItem('nf_user', JSON.stringify({
+      userId: vo.userId, username: vo.username,
+      nickname: vo.nickname, role: vo.role
+    }));
+    location.href = vo.role === 'ADMIN' ? 'app.html' : 'shop.html';
+  }
+
+  function doLogin(e) {
+    e.preventDefault();
+    var username = document.getElementById('loginUsername').value.trim();
+    var password = document.getElementById('loginPassword').value;
+    if (!username || !password) { showMsg('loginMsg', '请输入用户名和密码', false); return; }
+    showMsg('loginMsg', '登录中…', true);
+    authApi.login(username, password).then(saveLogin).catch(function (err) {
+      showMsg('loginMsg', err.message || '登录失败', false);
+    });
+  }
+
+  function doRegister(e) {
+    e.preventDefault();
+    var username = document.getElementById('regUsername').value.trim();
+    var nickname = document.getElementById('regNickname').value.trim();
+    var password = document.getElementById('regPassword').value;
+    if (username.length < 3 || password.length < 6) {
+      showMsg('regMsg', '用户名至少 3 位，密码至少 6 位', false); return;
+    }
+    showMsg('regMsg', '注册中…', true);
+    authApi.register(username, password, nickname).then(saveLogin).catch(function (err) {
+      showMsg('regMsg', err.message || '注册失败', false);
+    });
+  }
+</script>
+</body>
+</html>
