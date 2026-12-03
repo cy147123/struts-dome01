@@ -6,3 +6,9 @@ mvnw
 mvnw.cmd
 logs/
 upload/
+dist/
+generated-images/
+tmp-hash/
+_check.js
+# 实验七加固：真实凭据文件不得入库（模板 deploy/env.example 可提交）
+deploy/.env
