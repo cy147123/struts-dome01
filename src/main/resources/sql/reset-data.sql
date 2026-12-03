@@ -3,7 +3,9 @@
 -- 适用场景：初始化脚本被执行多次导致数据重复 / 预置账号密码哈希错误
 -- 执行: mysql -unfmall -p nf_mall < reset-data.sql
 -- 重置后账号：admin / 123456（ADMIN），zhangsan / 123456（USER）
+-- 注意：脚本为 UTF-8 无 BOM，导入前请确认客户端连接字符集为 utf8mb4
 -- =====================================================
+SET NAMES utf8mb4;
 USE nf_mall;
 
 SET FOREIGN_KEY_CHECKS = 0;

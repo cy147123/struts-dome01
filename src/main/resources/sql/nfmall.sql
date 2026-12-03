@@ -1,10 +1,19 @@
 -- =====================================================
 -- 非遗文创作品展示与电商 数据库初始化脚本
 -- 执行: mysql -uroot -p < nfmall.sql
--- 说明: 使用 utf8（utf8mb3）保证老版本 MySQL/MariaDB 兼容
+-- 目标环境: Ubuntu 22.04 + MySQL 8（utf8mb4）；脚本文件为 UTF-8 无 BOM
 -- =====================================================
-CREATE DATABASE IF NOT EXISTS nf_mall DEFAULT CHARACTER SET utf8;
+SET NAMES utf8mb4;
+CREATE DATABASE IF NOT EXISTS nf_mall DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE nf_mall;
+
+-- 应用专用账号：与 application-prod.yml 的 DB_USER/DB_PASSWORD 默认值一致。
+-- 如需改密码，请同时设置虚拟机环境变量 DB_PASSWORD（或 JWT_SECRET 等）。
+CREATE USER IF NOT EXISTS 'nfmall'@'localhost' IDENTIFIED BY 'nfmall123';
+CREATE USER IF NOT EXISTS 'nfmall'@'127.0.0.1' IDENTIFIED BY 'nfmall123';
+GRANT ALL PRIVILEGES ON nf_mall.* TO 'nfmall'@'localhost';
+GRANT ALL PRIVILEGES ON nf_mall.* TO 'nfmall'@'127.0.0.1';
+FLUSH PRIVILEGES;
 
 -- 分类表
 CREATE TABLE IF NOT EXISTS category (
